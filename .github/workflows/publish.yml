@@ -1,0 +1,18 @@
+# Publie sur le Marketplace à chaque tag vX.Y.Z, sans mot de passe stocké (Trusted Publishing).
+name: Publier
+on:
+  push:
+    tags: ['v*']
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npx --yes @vscode/vsce@4 publish --oidc

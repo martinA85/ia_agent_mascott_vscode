@@ -1,0 +1,107 @@
+{
+  "name": "ia-agent-mascott-vscode",
+  "displayName": "IA Agent Mascott",
+  "description": "Un petit compagnon en pixel art (aquarium, T-Rex ou magicien) qui réagit en direct à ton agent de code IA.",
+  "version": "1.0.0",
+  "publisher": "TON-PUBLISHER",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "bidule.view",
+          "name": "IA Agent Mascott",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bidule.connect",
+        "title": "Choisir les agents à suivre",
+        "category": "IA Agent Mascott"
+      },
+      {
+        "command": "bidule.disconnect",
+        "title": "Ne plus suivre aucun agent",
+        "category": "IA Agent Mascott"
+      },
+      {
+        "command": "bidule.theme",
+        "title": "Changer de thème",
+        "category": "IA Agent Mascott",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "bidule.rename",
+        "title": "Renommer",
+        "category": "IA Agent Mascott"
+      },
+      {
+        "command": "bidule.demo",
+        "title": "Voir la démo des réactions",
+        "category": "IA Agent Mascott"
+      }
+    ],
+    "configuration": {
+      "title": "IA Agent Mascott",
+      "properties": {
+        "bidule.spritesFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Dossier contenant tes propres sprites : `idle`, `work`, `ask`, `error`, `done`, `sleep`, en `.gif`, `.png` ou `.webp`. Seul `idle` est obligatoire. Vide : le poisson d’origine."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "bidule.theme",
+          "when": "view == bidule.view",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package -o ia_agent_mascott_vscode.vsix"
+  },
+  "icon": "media/icon.png",
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martinA85/ia_agent_mascott_vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/martinA85/ia_agent_mascott_vscode/issues"
+  },
+  "homepage": "https://github.com/martinA85/ia_agent_mascott_vscode#readme",
+  "keywords": [
+    "pet",
+    "tamagotchi",
+    "pixel art",
+    "companion",
+    "aquarium",
+    "ai agent"
+  ],
+  "galleryBanner": {
+    "color": "#144563",
+    "theme": "dark"
+  }
+}

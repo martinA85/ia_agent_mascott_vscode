@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:6px 12px 12px;font:var(--vscode-font-size,13px)/1.4 var(--vscode-font-family,sans-serif);color:var(--vscode-foreground)}
+#scene{position:relative;height:200px;overflow:hidden;border-radius:6px;background:#17506f;margin-bottom:8px}
+#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#touch{position:absolute;background:none;border:0;cursor:pointer;padding:0}
+#img{position:absolute;height:60px;image-rendering:pixelated;pointer-events:none}
+#bubble{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:3px 9px;border-radius:8px;text-align:center;
+  background:var(--vscode-editorHoverWidget-background,#fff);border:1px solid var(--vscode-editorHoverWidget-border,#8886);color:var(--vscode-editorHoverWidget-foreground,inherit);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#bubble:empty{display:none}
+#bubble.ask{background:var(--vscode-statusBarItem-warningBackground,#b8860b);color:var(--vscode-statusBarItem-warningForeground,#fff);font-weight:600}
+#head{display:flex;justify-content:space-between}
+#lvl{color:var(--vscode-descriptionForeground)}
+#xp{display:block;height:4px;border-radius:2px;background:var(--vscode-widget-border,#8884);overflow:hidden}
+#xp{margin:3px 0 10px}
+#xp i{display:block;height:100%;width:0;background:#8b7bf2;transition:width .4s}
+#acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#acts button,#connect{flex:1 1 auto;padding:4px 8px;border:0;border-radius:3px;font:inherit;cursor:pointer;white-space:nowrap;background:var(--vscode-button-secondaryBackground,#3a3d41);color:var(--vscode-button-secondaryForeground,#fff)}
+#acts button:hover{background:var(--vscode-button-secondaryHoverBackground,#45494e)}
+#connect{width:100%;margin-top:8px;background:var(--vscode-button-background,#0e639c);color:var(--vscode-button-foreground,#fff)}
+button:focus-visible{outline:1px solid var(--vscode-focusBorder,#08f);outline-offset:1px}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src {{csp}}; style-src {{csp}}; script-src {{csp}} 'nonce-{{nonce}}'">
+<link rel="stylesheet" href="{{css}}"></head>
+<body>
+<div id="scene"><div id="bubble" role="status"></div><canvas id="c"></canvas><button id="touch" aria-label="Caresser"></button><img id="img" alt="" hidden></div>
+<div id="head"><b id="name"></b><span id="lvl"></span></div>
+<div id="xp"><i></i></div>
+<div id="acts">
+  <button data-a="feed">Nourrir <span id="snacks"></span></button><button data-a="play">Jouer</button><button data-a="train">Entraîner</button><button id="theme">Décor</button>
+</div>
+<button id="connect" hidden>Brancher mon agent</button>
+<script nonce="{{nonce}}">window.CUSTOM = {{custom}};</script>
+<script src="{{sprites}}"></script><script src="{{land}}"></script><script src="{{js}}"></script>
+</body></html>

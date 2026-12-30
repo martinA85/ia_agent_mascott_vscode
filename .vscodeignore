@@ -1,0 +1,7 @@
+.vscode/**
+.github/**
+.gitignore
+test/**
+docs/**
+*.vsix
+*.zip
